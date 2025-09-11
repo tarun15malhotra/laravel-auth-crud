@@ -32,6 +32,25 @@ class RolePermissionSeeder extends Seeder
         $adminRole->givePermissionTo(Permission::all());
         $userRole->givePermissionTo(['create-product', 'view-product']);
 
+
+        // Create admin user
+        $admin = User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@gmail.com',
+            'password' => Hash::make('admin@gmail.com'),
+            'email_verified_at' => now(),
+        ]);
+        $admin->assignRole('admin');
+
+        // Create normal user
+        $user = User::create([
+            'name' => 'Normal User',
+            'email' => 'user@gmail.com',
+            'password' => Hash::make('user@gmail.com'),
+            'email_verified_at' => now(),
+        ]);
+        $user->assignRole('user');
+
         // Create admin user
         $admin = User::create([
             'name' => 'Admin User',

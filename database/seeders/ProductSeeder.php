@@ -14,8 +14,10 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         // Get admin and regular user
-        $admin = User::where('email', 'admin@example.com')->first();
-        $user = User::where('email', 'user@example.com')->first();
+        $admin = User::where('email', 'admin@gmail.com')->first();
+        $user = User::where('email', 'user@gmail.com')->first();
+        //$admin = User::where('email', 'admin@example.com')->first();
+        //$user = User::where('email', 'user@example.com')->first();
         
         // Sample product data
         $products = [
